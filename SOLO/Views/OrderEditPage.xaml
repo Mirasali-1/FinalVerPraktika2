@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SOLO.Views.OrderEditPage"
+             Title="Редактировать заказ">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Редактирование заказа"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   Margin="0,0,0,20"/>
+
+            <Label Text="Код заказа:"/>
+            <Entry x:Name="CodeEntry"
+                   Placeholder="Например: ORD-001"/>
+
+            <Label Text="Сотрудник:"/>
+            <Picker x:Name="EmployeePicker"
+                    Title="Выберите сотрудника"/>
+
+            <Label Text="Покупатель:"/>
+            <Picker x:Name="BuyerPicker"
+                    Title="Выберите покупателя"/>
+
+            <Label Text="Статус:"/>
+            <Picker x:Name="StatusPicker"
+                    Title="Выберите статус">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>В обработке</x:String>
+                        <x:String>Подтвержден</x:String>
+                        <x:String>В сборке</x:String>
+                        <x:String>Готов к отгрузке</x:String>
+                        <x:String>Отгружен</x:String>
+                        <x:String>Доставлен</x:String>
+                        <x:String>Отменен</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Описание:"/>
+            <Editor x:Name="DescriptionEditor"
+                    Placeholder="Дополнительная информация о заказе..."
+                    HeightRequest="100"/>
+
+            <Button Text="Сохранить изменения"
+                    BackgroundColor="#FF9800"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="50"
+                    CornerRadius="10"
+                    Margin="0,20,0,0"
+                    Clicked="OnSaveClicked"/>
+
+            <Button Text="Отмена"
+                    BackgroundColor="#757575"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="50"
+                    CornerRadius="10"
+                    Clicked="OnCancelClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

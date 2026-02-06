@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SOLO.Views.OrderAddPage"
+             Title="Создать заказ">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Создание нового заказа"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   Margin="0,0,0,20"/>
+
+            <Label Text="Код заказа:"/>
+            <Entry x:Name="CodeEntry"
+                   Placeholder="Например: ORD-001"/>
+
+            <Label Text="Сотрудник:"/>
+            <Picker x:Name="EmployeePicker"
+                    Title="Выберите сотрудника"/>
+
+            <Label Text="Покупатель:"/>
+            <Picker x:Name="BuyerPicker"
+                    Title="Выберите покупателя"/>
+
+            <Label Text="Статус:"/>
+            <Picker x:Name="StatusPicker"
+                    Title="Выберите статус"
+                    SelectedIndex="0">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>В обработке</x:String>
+                        <x:String>Подтвержден</x:String>
+                        <x:String>В сборке</x:String>
+                        <x:String>Готов к отгрузке</x:String>
+                        <x:String>Отгружен</x:String>
+                        <x:String>Доставлен</x:String>
+                        <x:String>Отменен</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Описание:"/>
+            <Editor x:Name="DescriptionEditor"
+                    Placeholder="Дополнительная информация о заказе..."
+                    HeightRequest="100"/>
+
+            <Label Text="Товары в заказе:"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,20,0,10"/>
+
+            <CollectionView x:Name="OrderItemsCollection"
+                            HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="5" Padding="10" BackgroundColor="#f0f0f0">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <Label Grid.Column="0" 
+                                       Text="{Binding ProductName}"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="1" 
+                                       Text="{Binding Quantity, StringFormat='x{0}'}"
+                                       Margin="10,0"
+                                       VerticalOptions="Center"/>
+                                <Button Grid.Column="2"
+                                        Text="✖"
+                                        BackgroundColor="#F44336"
+                                        TextColor="White"
+                                        WidthRequest="40"
+                                        HeightRequest="40"
+                                        CornerRadius="20"
+                                        Clicked="OnRemoveItemClicked"
+                                        CommandParameter="{Binding}"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Добавить товар:"/>
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                <Picker x:Name="ProductPicker"
+                        Grid.Column="0"
+                        Title="Выберите товар"/>
+                <Entry x:Name="QuantityEntry"
+                       Grid.Column="1"
+                       Placeholder="Кол-во"
+                       Keyboard="Numeric"
+                       Text="1"
+                       WidthRequest="80"/>
+                <Button Grid.Column="2"
+                        Text="➕"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        WidthRequest="50"
+                        Clicked="OnAddItemClicked"/>
+            </Grid>
+
+            <Button Text="Создать заказ"
+                    BackgroundColor="#FF9800"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="50"
+                    CornerRadius="10"
+                    Margin="0,20,0,0"
+                    Clicked="OnSaveClicked"/>
+
+            <Button Text="Отмена"
+                    BackgroundColor="#757575"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="50"
+                    CornerRadius="10"
+                    Clicked="OnCancelClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

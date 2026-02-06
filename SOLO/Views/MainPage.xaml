@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SOLO.Views.MainPage"
+             Title="Система управления складом">
+    <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <Label Text="Панель управления складом"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,30"/>
+
+                <Frame BackgroundColor="#f0f0f0" 
+                   CornerRadius="10"
+                   Padding="15"
+                   HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Статистика" 
+                           FontSize="20" 
+                           FontAttributes="Bold"/>
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="5">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Товары:" FontAttributes="Bold"/>
+                            <Label Grid.Row="0" Grid.Column="1" x:Name="ProductCountLabel" Text="0"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" Text="Поставщики:" FontAttributes="Bold"/>
+                            <Label Grid.Row="1" Grid.Column="1" x:Name="SupplierCountLabel" Text="0"/>
+
+                            <Label Grid.Row="2" Grid.Column="0" Text="Заказы:" FontAttributes="Bold"/>
+                            <Label Grid.Row="2" Grid.Column="1" x:Name="OrderCountLabel" Text="0"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label Text="Управление" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   Margin="0,20,0,10"/>
+
+                <Button Text="📦 Управление складом"
+                    BackgroundColor="#39d8ed"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="60"
+                    CornerRadius="10"
+                    Clicked="OnProductsClicked"/>
+
+                <Button Text="🏢 Управление поставщиками"
+                    BackgroundColor="#39d8ed"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="60"
+                    CornerRadius="10"
+                    Clicked="OnSuppliersClicked"/>
+
+                <Button Text="📋 Управление заказами"
+                    BackgroundColor="#39d8ed"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="60"
+                    CornerRadius="10"
+                    Clicked="OnOrdersClicked"/>
+
+                <Button Text="👥 Управление сотрудниками"
+                    BackgroundColor="#39d8ed"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="60"
+                    CornerRadius="10"
+                    Clicked="OnEmployeesClicked"/>
+
+                <Button Text="👤 Управление покупателями"
+                    BackgroundColor="#39d8ed"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="60"
+                    CornerRadius="10"
+                    Clicked="OnBuyersClicked"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+</ContentPage>

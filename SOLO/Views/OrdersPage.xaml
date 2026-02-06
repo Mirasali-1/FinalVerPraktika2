@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SOLO.Views.OrdersPage"
+             Title="Заказы">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+
+        <SearchBar x:Name="SearchBar"
+                   Grid.Row="0"
+                   Placeholder="Поиск по коду заказа..."
+                   TextChanged="OnSearchTextChanged"
+                   Margin="0,0,0,10"/>
+
+        <CollectionView x:Name="OrdersCollection"
+                        Grid.Row="1"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" 
+                           Padding="10" 
+                           BackgroundColor="White"
+                           CornerRadius="8"
+                           HasShadow="True">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding Code, StringFormat='Заказ: {0}'}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"/>
+
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding Buyer.BuyerName, StringFormat='Покупатель: {0}'}"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                            <Label Grid.Row="2" Grid.Column="0"
+                                   Text="{Binding Employee.FIO, StringFormat='Сотрудник: {0}'}"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                            <Label Grid.Row="3" Grid.Column="0"
+                                   Text="{Binding Status, StringFormat='Статус: {0}'}"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#FF9800"/>
+
+                            <Label Grid.Row="4" Grid.Column="0"
+                                   Text="{Binding OrderItems.Count, StringFormat='Товаров: {0}'}"
+                                   FontSize="14"
+                                   TextColor="Gray"/>
+
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1" Grid.RowSpan="5" 
+                                                 VerticalOptions="Center"
+                                                 Spacing="5">
+                                <Button Text="👁️"
+                                        BackgroundColor="#4CAF50"
+                                        TextColor="White"
+                                        WidthRequest="50"
+                                        HeightRequest="50"
+                                        CornerRadius="25"
+                                        Clicked="OnViewClicked"
+                                        CommandParameter="{Binding}"/>
+
+                                <Button Text="✏️"
+                                        BackgroundColor="#2196F3"
+                                        TextColor="White"
+                                        WidthRequest="50"
+                                        HeightRequest="50"
+                                            CornerRadius="25"
+                                        Clicked="OnEditClicked"
+                                        CommandParameter="{Binding}"/>
+
+                                <Button Text="🗑️"
+                                        BackgroundColor="#F44336"
+                                        TextColor="White"
+                                        WidthRequest="50"
+                                        HeightRequest="50"
+                                        CornerRadius="25"
+                                        Clicked="OnDeleteClicked"
+                                        CommandParameter="{Binding}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <Label Text="Нет заказов"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       FontSize="18"
+                       TextColor="Gray"/>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <Button Grid.Row="2"
+                Text="➕ Создать заказ"
+                BackgroundColor="#FF9800"
+                TextColor="White"
+                FontSize="18"
+                HeightRequest="60"
+                CornerRadius="10"
+                Margin="0,10,0,0"
+                Clicked="OnAddClicked"/>
+    </Grid>
+</ContentPage>
